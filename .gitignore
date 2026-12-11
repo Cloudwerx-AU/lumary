@@ -1,0 +1,4 @@
+# Real per-account env files may hold account details; commit only *.example and sandbox.env
+omnata/env/*.env
+!omnata/env/sandbox.env
+.DS_Store

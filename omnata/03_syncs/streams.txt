@@ -1,0 +1,53 @@
+# Streams for the Lumary Salesforce inbound sync. One Salesforce object API name per line.
+# This file is the single source of truth: CONFIGURE_OMNATA_INBOUND_SYNC removes any stream not listed.
+# Lines starting with # are ignored.
+
+# --- Core objects ---
+Contact
+Account
+enrtcr__Session__c
+enrtcr__Worker_Appointment__c
+
+# --- Formula dependencies (needed because include_formula_fields = True) ---
+CustomField
+enrtcr__Settings__c
+enrtcr__Session_Type__c
+enrtcr__Worker_Assignment__c
+enrtcr__Lumary_Extended_Settings__c
+# enrtcr__Site__c                     # needed for Worker_Appointment.enrtcr__Site_Name__c (not yet in sandbox sync)
+
+# --- Other objects ---
+enrtcr__Account_Affiliate__c
+enrtcr__Accounting_Entity__Share
+enrtcr__Accounting_Entity__c
+enrtcr__Accreditation__Feed
+enrtcr__Accreditation__History
+enrtcr__Accreditation__Share
+enrtcr__Accreditation__c
+enrtcr__Actions_and_Recommendations__History
+enrtcr__Actions_and_Recommendations__Share
+enrtcr__Actions_and_Recommendations__c
+enrtcr__Appointment_Service__Share
+enrtcr__Appointment_Service__c
+enrtcr__Appointment_Travel__c
+enrtcr__Associated_Education_Setting__c
+enrtcr__Availability__c
+enrtcr__SAH_Participant_Contribution__mdt
+enrtcr__SDGDefault__mdt
+enrtcr__SDG_Action__c
+enrtcr__SDG_Field__c
+enrtcr__SDG__Share
+enrtcr__SDG__c
+enrtcr__Scheduling_Request__Share
+enrtcr__Scheduling_Request__c
+enrtcr__Session_Ability__Share
+enrtcr__Session_Ability__c
+enrtcr__Session_Activity_Matrix__c
+enrtcr__Session_Activity__History
+enrtcr__Session_Activity__Share
+enrtcr__Session_Activity__c
+enrtcr__Session__Feed
+enrtcr__Session__History
+enrtcr__Session__Share
+enrtcr__sdg_Preferences__Share
+enrtcr__sdg_Preferences__c

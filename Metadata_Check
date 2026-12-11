@@ -1,0 +1,25 @@
+with ALL_CUSTOM_FIELDS as (
+    select OBJECT_LEVEL.PATH as SF_OBJ,
+        FIELD_LEVEL.PATH as SF_FIELD
+    from OMNATA_SYNC_ENGINE.DATA_VIEWS.SYNC,
+    lateral flatten(INBOUND_LATEST_STREAMS_SCHEMA) as OBJECT_LEVEL,
+    lateral flatten(VALUE:"properties") as FIELD_LEVEL
+    where SYNC_ID = 3                                   -- lumary_aue2eqa2
+    and SF_FIELD like '%\\_\\_c' escape '\\'
+    -- and SF_OBJ = 'enrtcr__Worker_Appointment__c'     -- optional: one object only
+)
+select
+    FIELD_METADATA:fullName::string          as FULL_NAME,
+    split_part(FIELD_METADATA:fullName::string, '.', 1) as SF_OBJECT,
+    FIELD_METADATA:developerName::string     as FIELD,
+    FIELD_METADATA:label::string             as LABEL,
+    FIELD_METADATA:type::string              as TYPE,
+    FIELD_METADATA:formula is not null       as IS_FORMULA,
+    FIELD_METADATA:formula::string           as FORMULA,
+    FIELD_METADATA:referenceTo::string       as REFERENCE_TO,
+    FIELD_METADATA:relationshipName::string  as RELATIONSHIP_NAME,
+    FIELD_METADATA                           as RAW_METADATA
+from table(OMNATA_SALESFORCE_PLUGIN.UDFS.FETCH_CUSTOM_FIELD_METADATA(
+    CONNECTION_SLUG    => 'lumarysandbox',
+    CUSTOM_FIELD_NAMES => (select ARRAY_AGG(SF_OBJ || '.' || SF_FIELD) from ALL_CUSTOM_FIELDS)))
+order by SF_OBJECT, FIELD;

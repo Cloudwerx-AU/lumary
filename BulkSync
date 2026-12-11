@@ -1,0 +1,36 @@
+CALL OMNATA_SYNC_ENGINE.API.CONFIGURE_OMNATA_INBOUND_SYNC(
+    SYNC_SLUG         => 'lumary_aue2eqa2',
+    SYNC_NAME         => 'lumary_aue2eqa2',
+    CONNECTION_SLUG   => 'lumarysandbox'::VARIANT,
+    STREAM_NAMES      => [
+        -- existing 34 streams (keep all of them)
+        'Contact','CustomField',
+        'enrtcr__Account_Affiliate__c','enrtcr__Accounting_Entity__Share','enrtcr__Accounting_Entity__c',
+        'enrtcr__Accreditation__Feed','enrtcr__Accreditation__History','enrtcr__Accreditation__Share','enrtcr__Accreditation__c',
+        'enrtcr__Actions_and_Recommendations__History','enrtcr__Actions_and_Recommendations__Share','enrtcr__Actions_and_Recommendations__c',
+        'enrtcr__SAH_Participant_Contribution__mdt','enrtcr__SDGDefault__mdt','enrtcr__SDG_Action__c','enrtcr__SDG_Field__c',
+        'enrtcr__SDG__Share','enrtcr__SDG__c','enrtcr__Scheduling_Request__Share','enrtcr__Scheduling_Request__c',
+        'enrtcr__Session_Ability__Share','enrtcr__Session_Ability__c','enrtcr__Session_Activity_Matrix__c',
+        'enrtcr__Session_Activity__History','enrtcr__Session_Activity__Share','enrtcr__Session_Activity__c',
+        'enrtcr__Session__Feed','enrtcr__Session__History','enrtcr__Session__Share','enrtcr__Session__c',
+        'enrtcr__Settings__c','enrtcr__Worker_Appointment__c','enrtcr__sdg_Preferences__Share','enrtcr__sdg_Preferences__c',
+        -- new streams for the Appointment_Details formula
+        'enrtcr__Session_Type__c',
+        '<EDUCATION_SETTING_TARGET>'
+    ],
+    SYNC_STRATEGY     => 'Incremental'::VARIANT,
+    STORAGE_BEHAVIOUR => 'merge'::VARIANT,
+    SYNC_PARAMETERS   => OBJECT_CONSTRUCT(
+        'include_formula_fields', 'True',
+        'currency_rounding', 'False',
+        'incremental_timestamp_offset', '0'
+    ),
+    SYNC_SCHEDULE     => OBJECT_CONSTRUCT(
+        'mode', 'snowflake_task',
+        'sync_frequency', '0 8 * * * Australia/Adelaide',
+        'sync_frequency_name', 'Daily',
+        'warehouse', 'SNOWFLAKE_LEARNING_WH',
+        'time_limit_mins', 240
+    ),
+    RAISE_ERRORS      => TRUE
+);
